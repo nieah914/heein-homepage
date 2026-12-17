@@ -145,3 +145,45 @@
     else if(e.key==='Tab'){trapTab(e);}
   });
 })();
+
+/* 수행 실적 표 접기, 접힌 실적 카드로 가는 링크 */
+(function () {
+  var track = document.getElementById('track');
+  var btn = track && track.querySelector('.track-toggle');
+  if (btn) {
+    var set = function (open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      track.classList.toggle('is-collapsed', !open);
+    };
+    btn.hidden = false;
+    set(false);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      set(open);
+      if (!open) { track.scrollIntoView({ block: 'start' }); btn.focus({ preventScroll: true }); }
+    });
+  }
+  var openFor = function (hash) {
+    if (!hash || hash.length < 2) return null;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    var d = el && el.closest('details');
+    if (!d || d.open) return null;
+    d.open = true;
+    return el;
+  };
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute('href'));
+  });
+  var initial = openFor(location.hash);
+  if (initial) {
+    var go = function () { initial.scrollIntoView({ block: 'start' }); };
+    setTimeout(go, 0);
+    window.addEventListener('load', go, { once: true });
+  }
+  window.addEventListener('hashchange', function () {
+    var el = openFor(location.hash);
+    if (el) el.scrollIntoView({ block: 'start' });
+  });
+})();
