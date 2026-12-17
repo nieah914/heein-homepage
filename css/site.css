@@ -146,6 +146,9 @@ main:focus{outline:0}
 .certs li{display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;border-radius:14px;background:#fff;border:1px solid #dcdfda;border-top:3px solid var(--heein)}
 .cert-year{font-family:var(--serif);font-size:14px;color:var(--heein);letter-spacing:.04em}
 .cert-name{font-size:15px;font-weight:600;line-height:1.45;color:var(--title);word-break:keep-all;overflow-wrap:anywhere}
+.cert-name small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#666}
+.certs .cert-edu{border-top-color:#9aa59f}
+.cert-tag{align-self:flex-start;margin-top:auto;padding:3px 9px;border-radius:999px;border:1px solid #c9cec8;font-size:12px;line-height:1.3;color:#555}
 .sub-note{font-family:var(--sans);font-size:14px;color:#666;margin-left:8px;letter-spacing:.02em}
 .projects{margin-top:88px}
 .projects-head p{margin:20px 0 8px;max-width:46em;font-size:16px;line-height:1.8;text-wrap:pretty}
@@ -300,6 +303,7 @@ main:focus{outline:0}
   .certs{grid-template-columns:1fr}
   .certs li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 16px}
   .cert-year{flex:0 0 40px}
+  .cert-tag{margin:0 0 0 auto;flex:none;align-self:baseline}
   .biz{grid-template-columns:1fr;gap:36px}
   .biz-head .sec-lede{max-width:none}
   .biz-list li{grid-template-columns:1fr;padding:24px 0}
