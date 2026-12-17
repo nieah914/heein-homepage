@@ -135,7 +135,6 @@ main:focus{outline:0}
 .ceo-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ceo-text .facts.career{border-top:1px solid #dcdfda}
 .ceo-text .facts > *{grid-template-columns:156px 1fr}
-.career-note{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#666;text-wrap:pretty}
 .facts{list-style:none;margin:0;padding:0}
 .facts > *{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #dcdfda}
 .facts dt,.facts .when{color:var(--title);font-weight:500}
@@ -149,35 +148,31 @@ main:focus{outline:0}
 .cert-name small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#666}
 .certs .cert-edu{border-top-color:#9aa59f}
 .cert-tag{align-self:flex-start;margin-top:auto;padding:3px 9px;border-radius:999px;border:1px solid #c9cec8;font-size:12px;line-height:1.3;color:#555}
-.sub-note{font-family:var(--sans);font-size:14px;color:#666;margin-left:8px;letter-spacing:.02em}
-.projects{margin-top:88px}
-.projects-head p{margin:20px 0 8px;max-width:46em;font-size:16px;line-height:1.8;text-wrap:pretty}
 
-/* ---------- 휴넷 시기별 묶음 ---------- */
-.phases{list-style:none;margin:8px 0 0;padding:0}
-.phase{display:grid;grid-template-columns:240px 1fr;gap:16px 48px;padding:36px 0;border-bottom:1px solid #dcdfda}
-.phase-when{margin:0;font-family:var(--serif);font-size:16px;color:var(--heein);letter-spacing:.02em}
-.phase-title{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.4;color:var(--title)}
-.phase-sum{margin:8px 0 0;font-size:14px;line-height:1.6;color:#666}
-.phase-body{max-width:780px}
-.phase-key{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.phase-key li{position:relative;padding-left:20px;font-size:16px;font-weight:600;line-height:1.6;color:var(--title)}
-.phase-key li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--heein)}
-.phase-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 16px;border:1px solid #c9cec8;border-radius:999px;font-size:14px;color:var(--title);transition:background .25s,color .25s,border-color .25s}
-.phase-more summary::-webkit-details-marker{display:none}
-.phase-more summary::after{content:"";width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-.phase-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.phase-more summary:hover,.phase-more summary:focus-visible{background:var(--title);border-color:var(--title);color:#fff}
-.phase-more .less,.phase-more[open] .more{display:none}
-.phase-more[open] .less{display:inline}
-.pj-list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #dcdfda}
-.pj-list li{padding:16px 0;border-bottom:1px solid #e4e7e2}
-.pj-list h5{margin:0;font-size:15px;font-weight:600;color:var(--title)}
-.pj-when{margin-left:6px;font-weight:400;font-size:13px;color:#666}
-.pj-result{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--heein)}
-.pj-list p:not(.pj-result){margin:4px 0 0;font-size:14px;line-height:1.7;text-wrap:pretty}
-.phase-tech{margin:18px 0 0;font-size:13px;line-height:1.7;color:#666}
-.phase-tech span{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #dcdfda;color:#555}
+
+/* ---------- 역량과 수행 실적 ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cap-mark{font-style:normal;display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid #c9cec8;background:#fff;font-size:12px;line-height:1.5;color:#555;vertical-align:1px}
+.caps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cap{display:flex;flex-direction:column;padding:28px 28px 26px;border-radius:16px;background:#fff;border:1px solid #dcdfda}
+.cap-idx{margin:0;font-family:var(--serif);font-size:14px;color:var(--heein);letter-spacing:.06em}
+.cap-title{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.4;color:var(--title)}
+.cap-desc{margin:10px 0 0;font-size:15px;line-height:1.7;text-wrap:pretty}
+.cap-cases{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #e4e7e2;display:grid;gap:8px}
+.cap-cases li{position:relative;padding-left:14px;font-size:14px;line-height:1.6;color:#444}
+.cap-cases li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--heein)}
+.cap-cases .cap-mark{margin-left:4px;padding:0 6px;font-size:11px}
+.cap-num .cap-mark{margin-right:6px;font-weight:400}
+.cap-num{margin:auto 0 0;padding-top:18px;font-size:15px;font-weight:700;line-height:1.5;color:var(--heein)}
+.track{margin-top:88px}
+.track-scroll{margin-top:20px;overflow-x:auto}
+.track-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.track-table thead th{padding:12px 14px;text-align:left;font-weight:600;color:var(--title);border-bottom:2px solid var(--title);white-space:nowrap}
+.track-table tbody th,.track-table td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #dcdfda}
+.track-table tbody th[scope="row"]{font-weight:600;color:var(--title);min-width:200px}
+.track-table td:nth-child(3){white-space:nowrap;color:#555}
+.track-table td:nth-child(4){white-space:nowrap}
+.track-table .grp th{padding:28px 14px 10px;font-family:var(--serif);font-weight:400;font-size:17px;color:var(--heein);border-bottom:1px solid var(--heein)}
 
 /* ---------- 사업 분야 ---------- */
 .biz{display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start}
@@ -255,7 +250,8 @@ main:focus{outline:0}
   .biz{grid-template-columns:1fr;gap:44px}
   .biz-head .sec-lede{max-width:36em}
   .ceo-body{grid-template-columns:minmax(0,260px) 1fr;gap:40px}
-  .phase{grid-template-columns:200px 1fr;gap:16px 32px}
+  .track-table td:nth-child(3),.track-table td:nth-child(4){white-space:normal}
+  .track-table tbody th[scope="row"]{min-width:150px}
   .ceo-text .facts > *,.overview .facts > *{grid-template-columns:104px 1fr}
   .overview .facts{column-gap:40px}
 }
@@ -295,12 +291,18 @@ main:focus{outline:0}
   .ceo-body{grid-template-columns:1fr;gap:28px;margin-top:24px}
   .ceo-photo{max-width:360px}
   .facts > *{grid-template-columns:96px 1fr;padding:16px 0}
-  .projects{margin-top:64px}
-  .projects-head p{font-size:15px}
-  .phase{grid-template-columns:1fr;gap:16px;padding:28px 0}
-  .phase-title{font-size:20px}
-  .phase-key li{font-size:15px}
   .certs{grid-template-columns:1fr}
+  .track{margin-top:64px}
+  .caps{grid-template-columns:1fr}
+  .cap{padding:24px 20px}
+  .track-scroll{overflow:visible}
+  .track-table,.track-table tbody,.track-table tr,.track-table th,.track-table td{display:block}
+  .track-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .track-table tbody tr:not(.grp){margin-top:12px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #dcdfda}
+  .track-table tbody th[scope="row"]{min-width:0;padding:0 0 8px;border:0;font-size:15px}
+  .track-table td{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:6px 0;border:0;white-space:normal!important}
+  .track-table td::before{content:attr(data-label);color:#666;font-size:13px}
+  .track-table .grp th{padding:28px 0 4px}
   .certs li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 16px}
   .cert-year{flex:0 0 40px}
   .cert-tag{margin:0 0 0 auto;flex:none;align-self:baseline}
