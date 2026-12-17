@@ -135,6 +135,7 @@ main:focus{outline:0}
 .ceo-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ceo-text .facts.career{border-top:1px solid #dcdfda}
 .ceo-text .facts > *{grid-template-columns:156px 1fr}
+.career-note{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:#666;text-wrap:pretty}
 .facts{list-style:none;margin:0;padding:0}
 .facts > *{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #dcdfda}
 .facts dt,.facts .when{color:var(--title);font-weight:500}
