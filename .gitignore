@@ -3,6 +3,7 @@
 *.md
 !README.md
 .impeccable/
-# 사이트 사진은 허용
+# 사이트 사진·아이콘은 허용
+!/apple-touch-icon.png
 !assets/img/
 !assets/img/**
