@@ -131,7 +131,7 @@ main:focus{outline:0}
 .ceo-body:not(:has(.ceo-photo)),.ceo-body.no-photo{grid-template-columns:1fr}
 .ceo-body.no-photo{margin-top:0}
 .ceo-body.no-photo .facts.career{border-top:0}
-.ceo-photo{margin:0;border-radius:16px;overflow:hidden;background:#e4e6e3;aspect-ratio:800/920}
+.ceo-photo{margin:0;border-radius:16px;overflow:hidden;background:#e4e6e3;aspect-ratio:1000/1150}
 .ceo-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ceo-text .facts.career{border-top:1px solid #dcdfda}
 .ceo-text .facts > *{grid-template-columns:156px 1fr}
