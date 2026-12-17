@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/site.css?v=20261217b">
+<link rel="stylesheet" href="css/site.css?v=20261217c">
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -296,11 +296,136 @@
       <div>
         <h3 class="sub-title">대표 이력</h3>
         <ol class="facts career">
-          <li><span class="when">2014</span><span>부산대학교 컴퓨터공학부 졸업</span></li>
-          <li><span class="when">2017–2021</span><span>경동나비엔 경영정보팀 (서비스·인프라)</span></li>
-          <li><span class="when">2021–</span><span>챗봇·비즈니스 서비스 개발</span></li>
+          <li><span class="when">2014</span><span>부산대학교 정보컴퓨터공학부 졸업</span></li>
+          <li><span class="when">2017–2021</span><span>경동나비엔 IT 부서 (품질관리 시스템 개발·운영)</span></li>
+          <li><span class="when">2019</span><span>주식회사 희인 설립</span></li>
+          <li><span class="when">2021–현재</span><span>프리랜서 백엔드·인프라 개발자</span></li>
         </ol>
+        <h3 class="sub-title sub-gap">자격</h3>
+        <ul class="certs">
+          <li><span class="cert-year">2026</span><span class="cert-name">정보보안기사</span></li>
+          <li><span class="cert-year">2026</span><span class="cert-name">AWS Certified Solutions Architect – Associate</span></li>
+          <li><span class="cert-year">2020</span><span class="cert-name">정보처리기사</span></li>
+        </ul>
       </div>
+    </div>
+
+    <div class="projects">
+      <div class="projects-head">
+        <h3 class="sub-title">프리랜서 주요 프로젝트 <span class="sub-note">2021–현재</span></h3>
+        <p>2021년부터 프리랜서 백엔드·인프라 개발자로 교육 서비스 기업의 장기 프로젝트를 맡고 있습니다. AI 플랫폼에서 시작해 인프라와 인증 서버로 넓혀 왔습니다. 연도순으로 정리했습니다.</p>
+      </div>
+      <ol class="proj-list">
+          <li class="proj">
+            <p class="when">2021–2022</p>
+            <div class="proj-body">
+              <h4>챗봇 제작 플랫폼</h4>
+              <p class="proj-result">많은 학습 작업을 여러 서버에 나눠 자동 처리</p>
+              <p>코딩 없이 챗봇을 만들고 학습시키는 플랫폼의 서버를 개발했습니다. 실시간 채팅과 AI 튜터 시제품도 만들었습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Python Django</li><li>Celery</li><li>Docker</li><li>WebSocket</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2021–2022</p>
+            <div class="proj-body">
+              <h4>자동 배포 체계</h4>
+              <p class="proj-result">배포 시간 20분 → 7분 30초</p>
+              <p>서비스 약 40개를 버튼 한 번에, 서비스를 멈추지 않고 배포하는 체계를 만들었습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Jenkins</li><li>SonarQube</li><li>Nexus</li><li>Docker Swarm</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2023</p>
+            <div class="proj-body">
+              <h4>사내 GPT 서비스·채팅 서버</h4>
+              <p>GPT-4 답변을 한 글자씩 바로 보여 주는 사내 AI 서버를 만들어 챗봇과 교육 과정에 쓰고 있습니다. 1:1·여러 명 실시간 채팅 서버 시제품도 개발했습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>GPT-4 API (스트리밍)</li><li>Python</li><li>스케일아웃 구조</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2023–2025</p>
+            <div class="proj-body">
+              <h4>전사 자동 작업(배치) 통합</h4>
+              <p class="proj-result">DB 관리자 운영 시간 70% 절감 (월 53시간 → 15시간)<br>기업 고객 약 200곳과 인사·교육 데이터 자동 송수신(ETL)</p>
+              <p>흩어져 있던 예약 작업 약 150개를 한 곳에 모아 관리하고, 기업 고객과 데이터를 주고받는 자동 처리를 운영했습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Airflow</li><li>Python</li><li>ETL</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2023</p>
+            <div class="proj-body">
+              <h4>사내 계정 관리 자동화</h4>
+              <p class="proj-result">계정 작업 시간 67% 절감</p>
+              <p>직원 계정 등록·변경을 자동화하고, 아이디 하나로 회사 시스템 전체에 로그인(SSO)하는 기반을 마련했습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Active Directory</li><li>LDAP</li><li>Python</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2024–현재</p>
+            <div class="proj-body">
+              <h4>데이터베이스 운영·모니터링</h4>
+              <p class="proj-result">데이터베이스 약 50개를 한 화면에서 감시</p>
+              <p>백업·복원을 자동화하고 장애가 나면 대응합니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>MySQL</li><li>MariaDB</li><li>Aurora</li><li>MS-SQL</li><li>PostgreSQL</li><li>PMM</li><li>AWS</li></ul>
+            </div>
+          </li>
+      </ol>
+      <details class="proj-more">
+        <summary><span class="more">프로젝트 6개 더 보기</span><span class="less">프로젝트 접기</span></summary>
+        <ol class="proj-list" start="7">
+          <li class="proj">
+            <p class="when">2024</p>
+            <div class="proj-body">
+              <h4>교육 콘텐츠 검색 엔진</h4>
+              <p>교육 과정과 콘텐츠를 바로 찾아 주는 실시간 검색 서비스를 만들었습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>ElasticSearch</li><li>FastAPI</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2024</p>
+            <div class="proj-body">
+              <h4>업무 자동화 로봇(RPA) 실행 구조</h4>
+              <p class="proj-result">로봇 라이선스 비용 절감</p>
+              <p>담당자가 없어도 직원이 직접 업무 자동화 로봇을 돌릴 수 있게 했습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Python Celery</li><li>Redis</li><li>UiPath</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2025–현재</p>
+            <div class="proj-body">
+              <h4>기업 고객 교육 시스템 연동·이관</h4>
+              <p class="proj-result">고객사 11곳과 실시간 연동 16종, 정기 배치 26개(48종) 운영</p>
+              <p>대기업 그룹 계열사 여러 곳의 교육 이력·학점·어학 점수를 새 학습 플랫폼으로 옮기고, 인사 시스템과 매일 자동으로 연동합니다. 고객사의 입사·퇴사·부서 변경도 교육 사이트에 매일 자동 반영됩니다. 개발자가 아니어도 새 연동을 추가할 수 있는 구조로 설계했습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Kafka</li><li>Python</li><li>Airflow</li><li>REST API</li><li>SQL</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2025–현재</p>
+            <div class="proj-body">
+              <h4>통합 로그인·인증 서버</h4>
+              <p class="proj-result">앱 자동 로그인이 끊기던 문제 해결</p>
+              <p>아이디 하나로 여러 교육 사이트에 로그인(SSO)하고, 지문·얼굴 로그인(패스키), 2단계 인증, 메일 링크 로그인을 제공합니다. 외부 계정 연동 오류도 막았습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>WSO2 Identity Server</li><li>Kotlin</li><li>Spring</li><li>Kubernetes</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">2026–현재</p>
+            <div class="proj-body">
+              <h4>서비스 이벤트 중계 서버</h4>
+              <p>로그인·학습 같은 활동을 실시간으로 다른 시스템에 전달하는 중계 서버를 개발하고 있습니다.</p>
+              <ul class="tags" aria-label="사용 기술"><li>Kotlin</li><li>Spring Boot</li></ul>
+            </div>
+          </li>
+          <li class="proj">
+            <p class="when">연구 개발</p>
+            <div class="proj-body">
+              <h4>학습용 웹 게임</h4>
+              <p>교육에 게임 요소를 넣는 웹 게임 시제품을 개발했습니다(게이미피케이션).</p>
+              <ul class="tags" aria-label="사용 기술"><li>Phaser 3</li><li>JavaScript</li></ul>
+            </div>
+          </li>
+        </ol>
+      </details>
     </div>
   </div>
 </section>
@@ -368,7 +493,7 @@
         <div class="work-body">
           <p class="who">모빈 · 현대 스타트업</p>
           <h3>모비우스</h3>
-          <p>자율주행 로봇 모니터링·원격 제어 시스템입니다. API로 배달을 중계하고, 로봇의 위치를 추적하고 모니터링합니다.</p>
+          <p>자율주행 로봇 모니터링·원격 제어 시스템입니다. API로 배달을 중계하고, 로봇의 위치를 추적하고 모니터링합니다. 이 시스템이 관제하는 배달 로봇은 2024 CES 로보틱스 부문 혁신상을 받았습니다.</p>
           <p class="state">구축 완료 · 유지보수 중</p>
         </div>
       </article>
@@ -388,7 +513,7 @@
         <div class="work-body">
           <p class="who">KOON엔터</p>
           <h3>음원 정산 관리 시스템</h3>
-          <p>8곳 이상 유통사의 정산 데이터를 수집하고, 정산서 출력을 자동화했습니다.</p>
+          <p>8곳 이상 유통사의 정산 데이터를 수집하고, 정산서 출력을 자동화했습니다. 정산에 걸리던 시간을 12시간에서 30분 이내로 줄였습니다.</p>
           <p class="state">구축 완료 · 유지보수 중</p>
         </div>
       </article>
@@ -603,6 +728,6 @@
   </div>
 </aside>
 
-<script src="js/site.js?v=20261217b"></script>
+<script src="js/site.js?v=20261217c"></script>
 </body>
 </html>

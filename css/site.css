@@ -131,6 +131,30 @@ main:focus{outline:0}
 .facts dt,.facts .when{color:var(--title);font-weight:500}
 .facts .when{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.02em}
 .facts dd{margin:0}
+.sub-gap{margin-top:48px}
+.certs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.certs li{display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;border-radius:14px;background:#fff;border:1px solid #dcdfda;border-top:3px solid var(--heein)}
+.cert-year{font-family:var(--serif);font-size:14px;color:var(--heein);letter-spacing:.04em}
+.cert-name{font-size:15px;font-weight:600;line-height:1.45;color:var(--title);word-break:keep-all;overflow-wrap:anywhere}
+.sub-note{font-family:var(--sans);font-size:14px;color:#666;margin-left:8px;letter-spacing:.02em}
+.projects{margin-top:88px}
+.projects-head p{margin:20px 0 8px;max-width:46em;font-size:16px;line-height:1.8;text-wrap:pretty}
+.proj-list{list-style:none;margin:0;padding:0}
+.proj{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:28px 0;border-bottom:1px solid #dcdfda}
+.proj .when{margin:2px 0 0;font-family:var(--serif);font-size:16px;color:var(--title);letter-spacing:.02em}
+.proj-body{max-width:780px}
+.proj h4{margin:0;font-size:18px;font-weight:600;line-height:1.5;color:var(--title)}
+.proj-result{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--heein)}
+.proj-body > p:not(.proj-result){margin:8px 0 0;font-size:15px;line-height:1.75;text-wrap:pretty}
+.tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #dcdfda;color:#555}
+.proj-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:12px 24px;border:1px solid var(--title);border-radius:999px;font-size:15px;color:var(--title);transition:background .25s,color .25s}
+.proj-more summary::-webkit-details-marker{display:none}
+.proj-more summary::after{content:"";width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.proj-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.proj-more summary:hover,.proj-more summary:focus-visible{background:var(--title);color:#fff}
+.proj-more .less,.proj-more[open] .more{display:none}
+.proj-more[open] .less{display:inline}
 
 /* ---------- 사업 분야 ---------- */
 .biz{display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start}
@@ -239,6 +263,13 @@ main:focus{outline:0}
   .sec-lede{font-size:15px;margin-top:16px}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .facts > *{grid-template-columns:96px 1fr;padding:16px 0}
+  .projects{margin-top:64px}
+  .certs{grid-template-columns:1fr}
+  .certs li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 16px}
+  .cert-year{flex:0 0 40px}
+  .proj{grid-template-columns:1fr;gap:6px;padding:22px 0}
+  .proj h4{font-size:17px}
+  .projects-head p{font-size:15px}
   .biz{grid-template-columns:1fr;gap:36px}
   .biz-head .sec-lede{max-width:none}
   .biz-list li{grid-template-columns:1fr;padding:24px 0}
