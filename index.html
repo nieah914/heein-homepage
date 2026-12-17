@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식회사 희인 · HEEIN</title>
+<style>
+  :root{
+    --ink:#0b2a23;          /* 희인 잉크 그린 (가장 어두운 바탕) */
+    --heein:#0f4a3c;        /* 희인 대표색 */
+    --mint:#7fe0b8;         /* 어두운 바탕 위 강조 */
+    --text:#666;
+    --title:#222;
+    --line:#e6e6e6;
+    --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",serif;
+    --sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --header-h:80px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);color:var(--text);background:#fff;font-size:15px;line-height:1.6;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .on-light :focus-visible,.panel :focus-visible{outline-color:var(--heein)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- 헤더 ---------- */
+  .header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 48px;color:#fff;background:transparent;transition:background-color .35s ease,box-shadow .35s ease}
+  .header.is-solid{background:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+  .logo{display:inline-flex;align-items:center;gap:14px;color:inherit}
+  .logo svg{display:block;height:22px;width:auto}
+  .logo .ko{font-size:13px;letter-spacing:.32em;padding-left:14px;border-left:1px solid currentColor;line-height:1;opacity:.9}
+  .menu-btn{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+  .menu-btn span{display:block;width:26px}
+  .menu-btn i{display:block;height:1.5px;background:currentColor;margin:6px 0}
+  .menu-btn i:nth-child(2){width:70%}
+
+  /* ---------- 히어로 ---------- */
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--ink);overflow:hidden;color:#fff}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+  .slide.is-active{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+  .slide .bg{position:absolute;inset:0}
+  .slide .bg svg{width:100%;height:100%;display:block}
+  .slide .shade{position:absolute;inset:0;background:
+      radial-gradient(ellipse at 50% 52%,rgba(6,24,20,.78) 0%,rgba(6,24,20,.45) 45%,rgba(6,24,20,.15) 80%),
+      linear-gradient(180deg,rgba(6,24,20,.55) 0%,rgba(6,24,20,0) 22%,rgba(6,24,20,0) 70%,rgba(6,24,20,.6) 100%)}
+  .slide .copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--header-h) 120px 60px}
+  .rule{width:48px;height:1px;background:#fff;opacity:.85;margin-bottom:22px}
+  .eyebrow{font-family:var(--serif);font-size:15px;letter-spacing:.3em;margin:0 0 26px;padding-left:.3em}
+  .headline{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,60px);line-height:1.28;letter-spacing:-.01em;margin:0;max-width:17em;text-wrap:balance}
+  .lede{margin:26px 0 0;max-width:38em;font-size:16px;line-height:1.75;color:rgba(255,255,255,.86);text-wrap:pretty}
+  .status{margin:16px 0 0;font-size:13px;letter-spacing:.08em;color:var(--mint)}
+  .pill{display:inline-flex;align-items:center;gap:10px;margin-top:36px;padding:13px 30px;border:1px solid rgba(255,255,255,.85);border-radius:999px;font-size:15px;color:#fff;transition:background-color .25s,color .25s}
+  .pill:hover{background:#fff;color:var(--ink)}
+  .pill svg{width:7px;height:12px}
+
+  .arrow{position:absolute;top:50%;z-index:5;width:56px;height:56px;margin-top:-28px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;color:#fff;transition:background-color .25s,border-color .25s}
+  .arrow:hover{background:rgba(255,255,255,.14);border-color:#fff}
+  .arrow svg{width:10px;height:18px}
+  .arrow.prev{left:48px}
+  .arrow.next{right:48px}
+
+  .hero-foot{position:absolute;left:0;right:0;bottom:4px;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 48px 18px;font-family:var(--serif);font-size:13px;letter-spacing:.14em}
+  .pause{width:32px;height:32px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center}
+  .pause svg{width:10px;height:10px}
+  .progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);z-index:5}
+  .progress b{display:block;height:100%;width:0;background:var(--mint)}
+  .progress b.run{animation:fill var(--dur,6500ms) linear forwards}
+  .progress b.paused{animation-play-state:paused}
+  @keyframes fill{from{width:0}to{width:100%}}
+
+  /* ---------- 슬라이드 제목 탭 ---------- */
+  .tabs{background:#fff;border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;justify-content:center;align-items:stretch;gap:64px;height:76px}
+  .tab{font-family:var(--serif);font-size:18px;color:#6f6f6f;position:relative;padding:0 4px;transition:color .25s}
+  .tab:hover{color:#444}
+  .tab[aria-selected="true"]{color:var(--title)}
+  .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--heein)}
+  .tab-step{display:none;width:44px;color:var(--title);place-items:center}
+  .tab-step svg{width:8px;height:14px}
+  .tab-now{display:none}
+
+  /* ---------- 실적(뉴스형) ---------- */
+  .works{max-width:1280px;margin:0 auto;padding:96px 48px 110px}
+  .works-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+  .works-head h2{font-family:var(--serif);font-weight:400;font-size:32px;color:var(--title);margin:0;letter-spacing:-.01em}
+  .pill-sm{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border:1px solid #bbb;border-radius:999px;font-size:13px;color:#444;transition:border-color .25s,color .25s}
+  .pill-sm:hover{border-color:var(--heein);color:var(--heein)}
+  .pill-sm svg{width:6px;height:10px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;margin:0;padding:0}
+  .card a{display:block}
+  .thumb{aspect-ratio:1/1;overflow:hidden;background:var(--ink)}
+  .thumb svg{width:100%;height:100%;display:block;transition:transform .6s ease}
+  .card a:hover .thumb svg{transform:scale(1.04)}
+  .card .client{margin:18px 0 6px;font-size:13px;color:var(--heein);letter-spacing:.04em}
+  .card h3{margin:0;font-size:18px;font-weight:500;line-height:1.5;color:var(--title);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .state{margin:10px 0 0;font-size:13px;color:#6b6b6b}
+
+  .about-strip{background:#f5f6f4;padding:44px 48px;text-align:center;font-size:14px;color:#666}
+  .about-strip strong{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--title);display:block;margin-bottom:6px}
+
+  /* ---------- 메뉴 패널 ---------- */
+  .dim{position:fixed;inset:0;z-index:60;background:rgba(6,24,20,.55);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s}
+  .panel{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100%);background:#fff;color:var(--title);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s linear .4s}
+  .menu-open .dim{opacity:1;visibility:visible;transition:opacity .35s,visibility 0s}
+  .menu-open .panel{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .panel-top{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:var(--heein);flex:none}
+  .close{width:44px;height:44px;display:grid;place-items:center;color:var(--title)}
+  .close svg{width:20px;height:20px}
+  .panel nav{padding:8px 28px 0;overflow:auto}
+  .panel ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .panel li{border-bottom:1px solid var(--line)}
+  .panel li a{display:flex;justify-content:space-between;align-items:center;min-height:68px;font-family:var(--serif);font-size:20px;color:var(--title)}
+  .panel li a svg{width:7px;height:13px;color:#999}
+  .panel li a:hover{color:var(--heein)}
+  .panel-foot{margin-top:auto;padding:28px;font-size:13px;color:#666;line-height:1.9}
+  .panel-foot .mail{font-size:15px;color:var(--title)}
+  .panel-foot .label{font-family:var(--serif);letter-spacing:.24em;font-size:12px;color:var(--heein)}
+
+  /* ---------- 모바일 ---------- */
+  @media (max-width:767px){
+    :root{--header-h:60px}
+    .header{padding:0 12px 0 20px}
+    .logo svg{height:18px}
+    .logo{gap:11px}
+    .logo .ko{font-size:12px;padding-left:11px}
+    .slide .copy{padding:var(--header-h) 28px 56px}
+    .eyebrow{font-size:12px;margin-bottom:20px}
+    .headline{font-size:24px;line-height:1.42}
+    .lede{font-size:14px;margin-top:20px}
+    .pill{margin-top:28px;padding:12px 26px;font-size:14px}
+    .arrow{display:none}
+    .hero-foot{padding:0 20px 14px}
+    .tabs-in{gap:0;height:60px;justify-content:space-between}
+    .tab{display:none}
+    .tab-step{display:grid}
+    .tab-now{display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--title)}
+    .works{padding:56px 20px 64px}
+    .works-head{margin-bottom:24px}
+    .works-head h2{font-size:24px}
+    .cards{grid-template-columns:repeat(2,1fr);gap:28px 14px}
+    .card .client{margin-top:12px}
+    .card h3{font-size:15px}
+    .about-strip{padding:36px 20px}
+    .panel-top{padding:0 12px 0 20px}
+    .panel nav{padding:8px 20px 0}
+    .panel-foot{padding:24px 20px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms !important;animation:none !important}
+    .progress b{width:var(--pos,33.333%)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 헤더: 투명 → 스크롤 시 잉크 그린 ================= -->
+<header class="header" id="header">
+  <a class="logo" href="#" aria-label="주식회사 희인 홈">
+    <!-- 희인 워드마크: 직접 그린 선 글자. E는 세로획 없이 세 줄(쌓인 기록·층)로 표현 -->
+    <svg viewBox="0 0 110 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+      <path d="M2 2v20M16 2v20M2 12h14"/>
+      <path d="M28 2.8h14M28 12h10M28 21.2h14"/>
+      <path d="M54 2.8h14M54 12h10M54 21.2h14"/>
+      <path d="M80 2v20"/>
+      <path d="M92 22V2l14 20V2"/>
+    </svg>
+    <span class="ko">희인</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="panel">
+    <span><i></i><i></i><i></i></span>
+  </button>
+</header>
+
+<main>
+<!-- ================= 히어로 슬라이더 ================= -->
+<section class="hero" id="hero" aria-roledescription="슬라이드 쇼" aria-label="희인 대표 구축 사례">
+
+  <!-- 슬라이드 1: 모비우스 -->
+  <article class="slide is-active" data-title="모비우스" aria-label="1 / 3 모비우스">
+    <div class="bg" aria-hidden="true">
+      <!-- IMAGE SLOT: replace with real screenshot -->
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a23"/><stop offset="1" stop-color="#14594a"/></linearGradient>
+          <pattern id="blocks" width="190" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(-14 800 450)">
+            <rect x="12" y="12" width="104" height="116" rx="6" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.10)"/>
+            <rect x="128" y="12" width="50" height="52" rx="6" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>
+            <rect x="128" y="76" width="50" height="52" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.08)"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="900" fill="url(#g1)"/>
+        <rect x="-300" y="-300" width="2200" height="1500" fill="url(#blocks)"/>
+        <g transform="rotate(-14 800 450)" fill="none" stroke-linejoin="round">
+          <path d="M-60 596H310V316H690V456H1070V176H1450V456H1760" stroke="rgba(127,224,184,.22)" stroke-width="14"/>
+          <path d="M-60 596H310V316H690V456H1070V176H1450V456H1760" stroke="#7fe0b8" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <path d="M120 36V316H310M690 456V736H1260V456" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="6 10"/>
+          <g fill="#0b2a23" stroke="#7fe0b8" stroke-width="2">
+            <circle cx="310" cy="596" r="7"/><circle cx="310" cy="316" r="7"/><circle cx="690" cy="456" r="7"/><circle cx="1070" cy="176" r="7"/><circle cx="1450" cy="456" r="7"/>
+          </g>
+          <g stroke="#7fe0b8">
+            <circle cx="1070" cy="330" r="44" stroke-opacity=".25"/><circle cx="1070" cy="330" r="26" stroke-opacity=".5"/>
+            <circle cx="1070" cy="330" r="10" fill="#7fe0b8"/>
+            <circle cx="500" cy="316" r="30" stroke-opacity=".3"/><circle cx="500" cy="316" r="8" fill="#fff" stroke="none"/>
+            <circle cx="900" cy="736" r="30" stroke="rgba(255,255,255,.3)"/><circle cx="900" cy="736" r="8" fill="#fff" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="shade"></div>
+    <div class="copy">
+      <span class="rule"></span>
+      <p class="eyebrow">HEEIN WORKS · 모빈</p>
+      <h2 class="headline">자율주행 로봇을 한 화면에서 지켜보고 멀리서 움직입니다</h2>
+      <p class="lede">현대 스타트업 모빈의 자율주행 로봇 모니터링·원격 제어 시스템 「모비우스」. API 배달 중계와 로봇 위치 추적까지 맡았습니다.</p>
+      <p class="status">구축 완료 · 유지보수 중</p>
+      <a class="pill" href="#works">자세히 보기 <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 슬라이드 2: 음원 정산 -->
+  <article class="slide" data-title="음원 정산" aria-label="2 / 3 음원 정산">
+    <div class="bg" aria-hidden="true">
+      <!-- IMAGE SLOT: replace with real screenshot -->
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#081f1b"/><stop offset="1" stop-color="#11503f"/></linearGradient>
+          <linearGradient id="g2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0b8" stop-opacity=".85"/><stop offset="1" stop-color="#7fe0b8" stop-opacity=".12"/></linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#g2)"/>
+        <!-- 장부 줄 -->
+        <g stroke="rgba(255,255,255,.09)" stroke-width="1">
+          <path d="M0 150H1600M0 250H1600M0 350H1600M0 450H1600M0 550H1600M0 650H1600M0 750H1600"/>
+          <path d="M200 0V900M1000 0V900M1240 0V900M1420 0V900" stroke="rgba(255,255,255,.06)"/>
+        </g>
+        <!-- 파형 막대(스크립트가 채움) -->
+        <g id="wave" fill="url(#g2b)"></g>
+        <!-- 정산 금액 칸을 닮은 띠 -->
+        <g id="ledger" fill="rgba(255,255,255,.16)"></g>
+        <path d="M0 450H1600" stroke="rgba(127,224,184,.5)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="shade"></div>
+    <div class="copy">
+      <span class="rule"></span>
+      <p class="eyebrow">HEEIN WORKS · KOON엔터</p>
+      <h2 class="headline">흩어진 음원 정산 자료를 한 장의 정산서로 모읍니다</h2>
+      <p class="lede">KOON엔터의 음원 정산 관리 시스템. 8곳 이상 유통사의 정산 데이터를 수집하고 정산서 출력을 자동화했습니다.</p>
+      <p class="status">구축 완료 · 유지보수 중</p>
+      <a class="pill" href="#works">자세히 보기 <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 슬라이드 3: AI·자동화 -->
+  <article class="slide" data-title="AI·자동화" aria-label="3 / 3 AI·자동화">
+    <div class="bg" aria-hidden="true">
+      <!-- IMAGE SLOT: replace with real screenshot -->
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2622"/><stop offset="1" stop-color="#0f4a3c"/></linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#g3)"/>
+        <!-- 크롤러 그물 -->
+        <g stroke="rgba(255,255,255,.13)" stroke-width="1" fill="none">
+          <path d="M90 780L300 600 520 720 760 560 1010 700 1250 540 1510 660M300 600L360 380 620 300 760 560M620 300L900 230 1010 700M900 230L1180 300 1250 540M1180 300L1460 200 1510 660M360 380L120 260M1460 200L1580 60M120 260L60 60"/>
+        </g>
+        <g fill="rgba(127,224,184,.75)">
+          <circle cx="300" cy="600" r="5"/><circle cx="520" cy="720" r="4"/><circle cx="760" cy="560" r="6"/><circle cx="1010" cy="700" r="4"/><circle cx="1250" cy="540" r="5"/><circle cx="360" cy="380" r="4"/><circle cx="620" cy="300" r="5"/><circle cx="900" cy="230" r="4"/><circle cx="1180" cy="300" r="6"/><circle cx="1460" cy="200" r="4"/><circle cx="120" cy="260" r="4"/><circle cx="1510" cy="660" r="4"/>
+        </g>
+        <!-- 대화 말풍선 -->
+        <g fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.28)" stroke-width="1.5">
+          <rect x="130" y="150" width="330" height="76" rx="38"/>
+          <rect x="210" y="250" width="250" height="76" rx="38" fill="rgba(127,224,184,.14)" stroke="rgba(127,224,184,.6)"/>
+          <rect x="130" y="350" width="190" height="76" rx="38"/>
+        </g>
+        <g fill="rgba(255,255,255,.4)">
+          <rect x="170" y="182" width="200" height="6" rx="3"/><rect x="170" y="198" width="120" height="6" rx="3"/>
+          <rect x="250" y="285" width="150" height="6" rx="3"/>
+          <circle cx="195" cy="388" r="5"/><circle cx="225" cy="388" r="5"/><circle cx="255" cy="388" r="5"/>
+        </g>
+        <!-- 윈도우 앱 창 -->
+        <g fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.26)" stroke-width="1.5">
+          <rect x="1090" y="430" width="400" height="290" rx="10"/>
+          <path d="M1090 474H1490" fill="none"/>
+          <rect x="1170" y="520" width="400" height="290" rx="10" fill="rgba(11,42,35,.7)"/>
+          <path d="M1170 564H1570" fill="none"/>
+        </g>
+        <g fill="rgba(255,255,255,.4)"><rect x="1110" y="448" width="12" height="10"/><rect x="1130" y="448" width="12" height="10"/><rect x="1190" y="538" width="12" height="10"/><rect x="1210" y="538" width="12" height="10"/></g>
+        <!-- 받아쓰기 파형 + 순위 줄 -->
+        <g fill="#7fe0b8" opacity=".8">
+          <rect x="1200" y="610" width="5" height="30"/><rect x="1213" y="598" width="5" height="54"/><rect x="1226" y="614" width="5" height="22"/><rect x="1239" y="590" width="5" height="70"/><rect x="1252" y="606" width="5" height="38"/><rect x="1265" y="616" width="5" height="18"/><rect x="1278" y="600" width="5" height="50"/><rect x="1291" y="610" width="5" height="30"/>
+        </g>
+        <g fill="rgba(255,255,255,.3)"><rect x="1200" y="690" width="330" height="6" rx="3"/><rect x="1200" y="712" width="260" height="6" rx="3"/><rect x="1200" y="734" width="300" height="6" rx="3"/><rect x="1200" y="756" width="180" height="6" rx="3"/></g>
+      </svg>
+    </div>
+    <div class="shade"></div>
+    <div class="copy">
+      <span class="rule"></span>
+      <p class="eyebrow">HEEIN WORKS · AI·자동화</p>
+      <h2 class="headline">손이 많이 가는 반복 업무를 AI와 자동화로 덜어 드립니다</h2>
+      <p class="lede">챗봇 프론트엔드·백엔드, 윈도우 자동화 앱(방송작가용 음성 받아쓰기, 블로그 관리, 법무법인 게시글 순위 확인), 대규모 크롤러를 만들었습니다.</p>
+      <p class="status">구축 완료 · 유지보수 중</p>
+      <a class="pill" href="#works">자세히 보기 <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></a>
+    </div>
+  </article>
+
+  <button class="arrow prev" type="button" data-step="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 1L1 9l8 8"/></svg></button>
+  <button class="arrow next" type="button" data-step="1" aria-label="다음 슬라이드"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l8 8-8 8"/></svg></button>
+
+  <div class="hero-foot">
+    <span id="count" aria-hidden="true">01 / 03</span>
+    <button class="pause" id="pause" type="button" aria-label="자동 넘김 멈춤" aria-pressed="false">
+      <svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path id="pauseIcon" d="M1 0h3v10H1zM6 0h3v10H6z"/></svg>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><b id="bar"></b></div>
+</section>
+
+<!-- ================= 슬라이드 제목 탭 ================= -->
+<div class="tabs on-light">
+  <div class="tabs-in" role="tablist" aria-label="슬라이드 선택">
+    <button class="tab-step" type="button" data-step="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button>
+    <button class="tab" type="button" role="tab" aria-selected="true" data-go="0">모비우스</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-go="1">음원 정산</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-go="2">AI·자동화</button>
+    <span class="tab-now" id="tabNow" aria-live="polite">모비우스</span>
+    <button class="tab-step" type="button" data-step="1" aria-label="다음 슬라이드"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<!-- ================= 실적 (뉴스형 정사각 카드 4개) ================= -->
+<section class="works on-light" id="works">
+  <div class="works-head">
+    <h2>실적</h2>
+    <a class="pill-sm" href="#works">전체 보기 <svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></a>
+  </div>
+  <ul class="cards">
+    <li class="card"><a href="#works">
+      <div class="thumb">
+        <!-- IMAGE SLOT: replace with real screenshot -->
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <rect width="300" height="300" fill="#0f4a3c"/>
+          <g fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.14)"><rect x="24" y="24" width="96" height="70" rx="4"/><rect x="140" y="24" width="136" height="70" rx="4"/><rect x="24" y="114" width="56" height="162" rx="4"/><rect x="100" y="114" width="100" height="70" rx="4"/><rect x="220" y="114" width="56" height="70" rx="4"/><rect x="100" y="204" width="176" height="72" rx="4"/></g>
+          <path d="M10 104H130V194H210V104H290" fill="none" stroke="#7fe0b8" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <circle cx="210" cy="150" r="20" fill="none" stroke="#7fe0b8" stroke-opacity=".4"/><circle cx="210" cy="150" r="7" fill="#7fe0b8"/>
+          <circle cx="130" cy="104" r="5" fill="#fff"/>
+        </svg>
+      </div>
+      <p class="client">모빈</p>
+      <h3>모비우스: 자율주행 로봇 모니터링·원격 제어 시스템</h3>
+      <p class="state">구축 완료 · 유지보수 중</p>
+    </a></li>
+    <li class="card"><a href="#works">
+      <div class="thumb">
+        <!-- IMAGE SLOT: replace with real screenshot -->
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <rect width="300" height="300" fill="#0b2a23"/>
+          <g fill="#7fe0b8" opacity=".85"><rect x="36" y="96" width="8" height="48"/><rect x="54" y="72" width="8" height="96"/><rect x="72" y="100" width="8" height="40"/><rect x="90" y="56" width="8" height="128"/><rect x="108" y="84" width="8" height="72"/><rect x="126" y="104" width="8" height="32"/><rect x="144" y="64" width="8" height="112"/><rect x="162" y="90" width="8" height="60"/><rect x="180" y="76" width="8" height="88"/><rect x="198" y="102" width="8" height="36"/><rect x="216" y="68" width="8" height="104"/><rect x="234" y="92" width="8" height="56"/><rect x="252" y="106" width="8" height="28"/></g>
+          <g stroke="rgba(255,255,255,.18)"><path d="M36 206H264M36 232H264M36 258H264"/></g>
+          <g fill="rgba(255,255,255,.5)"><rect x="36" y="215" width="90" height="6"/><rect x="214" y="215" width="50" height="6"/><rect x="36" y="241" width="70" height="6"/><rect x="224" y="241" width="40" height="6"/></g>
+        </svg>
+      </div>
+      <p class="client">KOON엔터</p>
+      <h3>음원 정산 관리 시스템: 유통사 정산 데이터 수집과 정산서 출력 자동화</h3>
+      <p class="state">구축 완료 · 유지보수 중</p>
+    </a></li>
+    <li class="card"><a href="#works">
+      <div class="thumb">
+        <!-- IMAGE SLOT: replace with real screenshot -->
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <rect width="300" height="300" fill="#e7efe9"/>
+          <rect x="40" y="40" width="220" height="220" rx="6" fill="#fff" stroke="#c9d8cf"/>
+          <path d="M40 80H260" stroke="#c9d8cf"/>
+          <g fill="#0f4a3c"><rect x="58" y="56" width="60" height="8"/></g>
+          <g fill="#c9d8cf"><rect x="58" y="104" width="44" height="44"/><rect x="58" y="164" width="44" height="44"/></g>
+          <g fill="#0f4a3c" opacity=".75"><rect x="116" y="108" width="120" height="7"/><rect x="116" y="168" width="100" height="7"/></g>
+          <g fill="#9db5a8"><rect x="116" y="124" width="90" height="5"/><rect x="116" y="136" width="70" height="5"/><rect x="116" y="184" width="110" height="5"/><rect x="116" y="196" width="60" height="5"/><rect x="58" y="228" width="180" height="5"/></g>
+        </svg>
+      </div>
+      <p class="client">마중</p>
+      <h3>블로그 관리 시스템</h3>
+      <p class="state">구축 완료 · 유지보수 중</p>
+    </a></li>
+    <li class="card"><a href="#works">
+      <div class="thumb">
+        <!-- IMAGE SLOT: replace with real screenshot -->
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <rect width="300" height="300" fill="#14594a"/>
+          <g stroke="rgba(255,255,255,.22)" fill="none"><path d="M45 75H255V255H45zM45 120H255M45 165H255M45 210H255M97.5 75V255M150 75V255M202.5 75V255"/></g>
+          <g fill="#fff"><rect x="45" y="45" width="70" height="9"/></g>
+          <path d="M71 142C110 100 150 190 176 188S220 130 229 98" fill="none" stroke="#7fe0b8" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+          <circle cx="71" cy="142" r="7" fill="#7fe0b8"/><circle cx="176" cy="188" r="7" fill="#fff"/><circle cx="229" cy="98" r="7" fill="#7fe0b8"/>
+        </svg>
+      </div>
+      <p class="client">더캘린더</p>
+      <h3>여행 소개 앱</h3>
+      <p class="state">구축 완료 · 유지보수 중</p>
+    </a></li>
+  </ul>
+</section>
+
+<div class="about-strip">
+  <strong>주식회사 희인</strong>
+  소프트웨어 개발 · 2019년 11월 1일 설립 · 문의 nieah914 [at] naver.com
+</div>
+</main>
+
+<!-- ================= 오른쪽에서 밀려 나오는 메뉴 패널 ================= -->
+<div class="dim" id="dim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
+  <div class="panel-top">
+    <a class="logo" href="#" aria-label="주식회사 희인 홈">
+      <svg viewBox="0 0 110 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <path d="M2 2v20M16 2v20M2 12h14"/><path d="M28 2.8h14M28 12h10M28 21.2h14"/><path d="M54 2.8h14M54 12h10M54 21.2h14"/><path d="M80 2v20"/><path d="M92 22V2l14 20V2"/>
+      </svg>
+      <span class="ko">희인</span>
+    </a>
+    <button class="close" id="closeBtn" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button>
+  </div>
+  <nav aria-label="주 메뉴">
+    <ul>
+      <li><a href="#">회사 소개 <svg viewBox="0 0 7 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5.5L1 12"/></svg></a></li>
+      <li><a href="#">사업 <svg viewBox="0 0 7 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5.5L1 12"/></svg></a></li>
+      <li><a href="#works">실적 <svg viewBox="0 0 7 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5.5L1 12"/></svg></a></li>
+      <li><a href="#">문의 <svg viewBox="0 0 7 13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l5 5.5L1 12"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="panel-foot">
+    <span class="label">HEEIN</span><br>
+    <span class="mail">nieah914 [at] naver.com</span><br>
+    주식회사 희인 · 소프트웨어 개발 · 2019년 11월 1일 설립
+  </div>
+</aside>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function rect(p,x,y,w,h){var r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);p.appendChild(r);}
+
+  /* 음원 정산 배경: 파형 막대 + 장부 칸 (직접 계산해 그림) */
+  var wave=document.getElementById('wave'), ledger=document.getElementById('ledger');
+  for(var i=0;i<100;i++){
+    var t=i/99;
+    var a=Math.abs(Math.sin(i*0.37)*0.55+Math.sin(i*0.11+1)*0.35+Math.sin(i*1.3)*0.18);
+    var env=0.35+0.65*Math.sin(Math.PI*t);
+    var h=Math.max(10,Math.round(a*env*330));
+    rect(wave,220+i*10.2,450-h,5,h*2);
+  }
+  [150,250,350,450,550,650,750].forEach(function(y,k){
+    rect(ledger,40,y-58,60+((k*37)%70),8);
+    rect(ledger,1040,y-58,90+((k*53)%80),8);
+    rect(ledger,1280,y-58,70+((k*29)%50),8);
+    rect(ledger,1460,y-58,60+((k*41)%60),8);
+  });
+
+  /* 헤더: 스크롤하면 단색 */
+  var header=document.getElementById('header');
+  function onScroll(){header.classList.toggle('is-solid',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* 슬라이더 */
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var bar=document.getElementById('bar'), count=document.getElementById('count'), tabNow=document.getElementById('tabNow');
+  var pauseBtn=document.getElementById('pause'), pauseIcon=document.getElementById('pauseIcon');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cur=0, paused=false;
+
+  function restartBar(){
+    bar.classList.remove('run');
+    bar.style.setProperty('--pos',((cur+1)/slides.length*100)+'%');
+    if(reduce.matches||paused){bar.style.width=((cur+1)/slides.length*100)+'%';return;}
+    bar.style.width='';
+    void bar.offsetWidth;
+    bar.classList.add('run');
+  }
+  function go(n){
+    cur=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){
+      var on=i===cur;
+      s.classList.toggle('is-active',on);
+      s.setAttribute('aria-hidden',on?'false':'true');
+    });
+    tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===cur?'true':'false');});
+    tabNow.textContent=slides[cur].dataset.title;
+    count.textContent='0'+(cur+1)+' / 0'+slides.length;
+    restartBar();
+  }
+  bar.addEventListener('animationend',function(){go(cur+1);});
+  document.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){go(cur+Number(b.dataset.step));});});
+  tabs.forEach(function(t){t.addEventListener('click',function(){go(Number(t.dataset.go));});});
+  pauseBtn.addEventListener('click',function(){
+    paused=!paused;
+    pauseBtn.setAttribute('aria-pressed',String(paused));
+    pauseBtn.setAttribute('aria-label',paused?'자동 넘김 다시 시작':'자동 넘김 멈춤');
+    pauseIcon.setAttribute('d',paused?'M2 0l8 5-8 5z':'M1 0h3v10H1zM6 0h3v10H6z');
+    restartBar();
+  });
+  if(reduce.matches){pauseBtn.hidden=true;}
+  if(reduce.addEventListener){reduce.addEventListener('change',function(){pauseBtn.hidden=reduce.matches;restartBar();});}
+  go(0);
+
+  /* 메뉴 패널 */
+  var panel=document.getElementById('panel'), dim=document.getElementById('dim');
+  var menuBtn=document.getElementById('menuBtn'), closeBtn=document.getElementById('closeBtn');
+  function setMenu(open){
+    document.documentElement.classList.toggle('menu-open',open);
+    document.body.style.overflow=open?'hidden':'';
+    panel.inert=!open;
+    menuBtn.setAttribute('aria-expanded',String(open));
+    bar.classList.toggle('paused',open);
+    (open?closeBtn:menuBtn).focus();
+  }
+  menuBtn.addEventListener('click',function(){setMenu(true);});
+  closeBtn.addEventListener('click',function(){setMenu(false);});
+  dim.addEventListener('click',function(){setMenu(false);});
+  panel.addEventListener('click',function(e){if(e.target.closest('nav a')){setMenu(false);}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('menu-open')){setMenu(false);}});
+})();
+</script>
+</body>
+</html>
