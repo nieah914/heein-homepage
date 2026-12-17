@@ -42,6 +42,8 @@
   .slide.is-active{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
   .slide .bg{position:absolute;inset:0}
   .slide .bg svg{width:100%;height:100%;display:block}
+  /* 사진 슬롯: 파일이 있으면 SVG 그림 위를 덮고, 없으면 onerror 로 지워져 SVG 가 그대로 보인다 */
+  .slide .bg img,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .slide .shade{position:absolute;inset:0;background:
       radial-gradient(ellipse at 50% 52%,rgba(6,24,20,.78) 0%,rgba(6,24,20,.45) 45%,rgba(6,24,20,.15) 80%),
       linear-gradient(180deg,rgba(6,24,20,.55) 0%,rgba(6,24,20,0) 22%,rgba(6,24,20,0) 70%,rgba(6,24,20,.6) 100%)}
@@ -73,7 +75,8 @@
   /* ---------- 슬라이드 제목 탭 ---------- */
   .tabs{background:#fff;border-bottom:1px solid var(--line)}
   .tabs-in{display:flex;justify-content:center;align-items:stretch;gap:64px;height:76px}
-  .tab{font-family:var(--serif);font-size:18px;color:#6f6f6f;position:relative;padding:0 4px;transition:color .25s}
+  .tab-list{display:flex;align-items:stretch;gap:64px}
+  .tab{font-family:var(--serif);font-size:18px;color:#6f6f6f;position:relative;padding:12px 4px;transition:color .25s}
   .tab:hover{color:#444}
   .tab[aria-selected="true"]{color:var(--title)}
   .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--heein)}
@@ -90,9 +93,9 @@
   .pill-sm svg{width:6px;height:10px}
   .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;margin:0;padding:0}
   .card a{display:block}
-  .thumb{aspect-ratio:1/1;overflow:hidden;background:var(--ink)}
-  .thumb svg{width:100%;height:100%;display:block;transition:transform .6s ease}
-  .card a:hover .thumb svg{transform:scale(1.04)}
+  .thumb{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--ink)}
+  .thumb svg,.thumb img{width:100%;height:100%;display:block;transition:transform .6s ease}
+  .card a:hover .thumb svg,.card a:hover .thumb img{transform:scale(1.04)}
   .card .client{margin:18px 0 6px;font-size:13px;color:var(--heein);letter-spacing:.04em}
   .card h3{margin:0;font-size:18px;font-weight:500;line-height:1.5;color:var(--title);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .card .state{margin:10px 0 0;font-size:13px;color:#6b6b6b}
@@ -111,7 +114,7 @@
   .panel nav{padding:8px 28px 0;overflow:auto}
   .panel ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   .panel li{border-bottom:1px solid var(--line)}
-  .panel li a{display:flex;justify-content:space-between;align-items:center;min-height:68px;font-family:var(--serif);font-size:20px;color:var(--title)}
+  .panel li a{display:flex;justify-content:space-between;align-items:center;min-height:68px;padding:12px 0;font-family:var(--serif);font-size:20px;color:var(--title)}
   .panel li a svg{width:7px;height:13px;color:#999}
   .panel li a:hover{color:var(--heein)}
   .panel-foot{margin-top:auto;padding:28px;font-size:13px;color:#666;line-height:1.9}
@@ -133,7 +136,7 @@
     .arrow{display:none}
     .hero-foot{padding:0 20px 14px}
     .tabs-in{gap:0;height:60px;justify-content:space-between}
-    .tab{display:none}
+    .tab-list{display:none}
     .tab-step{display:grid}
     .tab-now{display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--title)}
     .works{padding:56px 20px 64px}
@@ -175,11 +178,12 @@
 </header>
 
 <main>
+<h1 class="sr">주식회사 희인</h1>
 <!-- ================= 히어로 슬라이더 ================= -->
 <section class="hero" id="hero" aria-roledescription="슬라이드 쇼" aria-label="희인 대표 구축 사례">
 
   <!-- 슬라이드 1: 모비우스 -->
-  <article class="slide is-active" data-title="모비우스" aria-label="1 / 3 모비우스">
+  <article class="slide is-active" id="slide-1" data-title="모비우스" aria-label="1 / 3 모비우스">
     <div class="bg" aria-hidden="true">
       <!-- IMAGE SLOT: replace with real screenshot -->
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -208,6 +212,8 @@
           </g>
         </g>
       </svg>
+      <!-- PHOTO: assets/img/hero-1-mobius.jpg (16:9). 파일을 넣으면 위 SVG 대신 보인다 -->
+      <img src="assets/img/hero-1-mobius.jpg" alt="" loading="eager" decoding="async" onerror="this.remove()">
     </div>
     <div class="shade"></div>
     <div class="copy">
@@ -221,7 +227,7 @@
   </article>
 
   <!-- 슬라이드 2: 음원 정산 -->
-  <article class="slide" data-title="음원 정산" aria-label="2 / 3 음원 정산">
+  <article class="slide" id="slide-2" data-title="음원 정산" aria-hidden="true" inert aria-label="2 / 3 음원 정산">
     <div class="bg" aria-hidden="true">
       <!-- IMAGE SLOT: replace with real screenshot -->
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -241,6 +247,8 @@
         <g id="ledger" fill="rgba(255,255,255,.16)"></g>
         <path d="M0 450H1600" stroke="rgba(127,224,184,.5)" stroke-width="1"/>
       </svg>
+      <!-- PHOTO: assets/img/hero-2-royalty.jpg (16:9). 파일을 넣으면 위 SVG 대신 보인다 -->
+      <img src="assets/img/hero-2-royalty.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
     </div>
     <div class="shade"></div>
     <div class="copy">
@@ -254,7 +262,7 @@
   </article>
 
   <!-- 슬라이드 3: AI·자동화 -->
-  <article class="slide" data-title="AI·자동화" aria-label="3 / 3 AI·자동화">
+  <article class="slide" id="slide-3" data-title="AI·자동화" aria-hidden="true" inert aria-label="3 / 3 AI·자동화">
     <div class="bg" aria-hidden="true">
       <!-- IMAGE SLOT: replace with real screenshot -->
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -294,6 +302,8 @@
         </g>
         <g fill="rgba(255,255,255,.3)"><rect x="1200" y="690" width="330" height="6" rx="3"/><rect x="1200" y="712" width="260" height="6" rx="3"/><rect x="1200" y="734" width="300" height="6" rx="3"/><rect x="1200" y="756" width="180" height="6" rx="3"/></g>
       </svg>
+      <!-- PHOTO: assets/img/hero-3-automation.jpg (16:9). 파일을 넣으면 위 SVG 대신 보인다 -->
+      <img src="assets/img/hero-3-automation.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
     </div>
     <div class="shade"></div>
     <div class="copy">
@@ -320,11 +330,13 @@
 
 <!-- ================= 슬라이드 제목 탭 ================= -->
 <div class="tabs on-light">
-  <div class="tabs-in" role="tablist" aria-label="슬라이드 선택">
+  <div class="tabs-in">
     <button class="tab-step" type="button" data-step="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg></button>
-    <button class="tab" type="button" role="tab" aria-selected="true" data-go="0">모비우스</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-go="1">음원 정산</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-go="2">AI·자동화</button>
+    <div class="tab-list" id="tabList" role="tablist" aria-label="슬라이드 선택">
+      <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="slide-1" tabindex="0" data-go="0">모비우스</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="slide-2" tabindex="-1" data-go="1">음원 정산</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="slide-3" tabindex="-1" data-go="2">AI·자동화</button>
+    </div>
     <span class="tab-now" id="tabNow" aria-live="polite">모비우스</span>
     <button class="tab-step" type="button" data-step="1" aria-label="다음 슬라이드"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
   </div>
@@ -347,6 +359,8 @@
           <circle cx="210" cy="150" r="20" fill="none" stroke="#7fe0b8" stroke-opacity=".4"/><circle cx="210" cy="150" r="7" fill="#7fe0b8"/>
           <circle cx="130" cy="104" r="5" fill="#fff"/>
         </svg>
+        <!-- PHOTO: assets/img/card-mobin.jpg (1:1). 파일을 넣으면 위 SVG 대신 보인다 -->
+        <img src="assets/img/card-mobin.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <p class="client">모빈</p>
       <h3>모비우스: 자율주행 로봇 모니터링·원격 제어 시스템</h3>
@@ -361,6 +375,8 @@
           <g stroke="rgba(255,255,255,.18)"><path d="M36 206H264M36 232H264M36 258H264"/></g>
           <g fill="rgba(255,255,255,.5)"><rect x="36" y="215" width="90" height="6"/><rect x="214" y="215" width="50" height="6"/><rect x="36" y="241" width="70" height="6"/><rect x="224" y="241" width="40" height="6"/></g>
         </svg>
+        <!-- PHOTO: assets/img/card-koon.jpg (1:1). 파일을 넣으면 위 SVG 대신 보인다 -->
+        <img src="assets/img/card-koon.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <p class="client">KOON엔터</p>
       <h3>음원 정산 관리 시스템: 유통사 정산 데이터 수집과 정산서 출력 자동화</h3>
@@ -378,6 +394,8 @@
           <g fill="#0f4a3c" opacity=".75"><rect x="116" y="108" width="120" height="7"/><rect x="116" y="168" width="100" height="7"/></g>
           <g fill="#9db5a8"><rect x="116" y="124" width="90" height="5"/><rect x="116" y="136" width="70" height="5"/><rect x="116" y="184" width="110" height="5"/><rect x="116" y="196" width="60" height="5"/><rect x="58" y="228" width="180" height="5"/></g>
         </svg>
+        <!-- PHOTO: assets/img/card-majung.jpg (1:1). 파일을 넣으면 위 SVG 대신 보인다 -->
+        <img src="assets/img/card-majung.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <p class="client">마중</p>
       <h3>블로그 관리 시스템</h3>
@@ -393,6 +411,8 @@
           <path d="M71 142C110 100 150 190 176 188S220 130 229 98" fill="none" stroke="#7fe0b8" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
           <circle cx="71" cy="142" r="7" fill="#7fe0b8"/><circle cx="176" cy="188" r="7" fill="#fff"/><circle cx="229" cy="98" r="7" fill="#7fe0b8"/>
         </svg>
+        <!-- PHOTO: assets/img/card-thecalendar.jpg (1:1). 파일을 넣으면 위 SVG 대신 보인다 -->
+        <img src="assets/img/card-thecalendar.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
       </div>
       <p class="client">더캘린더</p>
       <h3>여행 소개 앱</h3>
@@ -466,58 +486,114 @@
   var bar=document.getElementById('bar'), count=document.getElementById('count'), tabNow=document.getElementById('tabNow');
   var pauseBtn=document.getElementById('pause'), pauseIcon=document.getElementById('pauseIcon');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var cur=0, paused=false;
+  var tabList=document.getElementById('tabList');
+  var cur=-1;
+  /* 자동 넘김을 멈추는 이유들. 하나라도 참이면 막대가 그 자리에서 멈춘다 */
+  var hold={user:false,menu:false,focus:false,hidden:false};
 
-  function restartBar(){
+  function syncBar(){
+    bar.classList.toggle('paused',hold.user||hold.menu||hold.focus||hold.hidden);
+  }
+  /* 막대를 처음부터 다시: 슬라이드가 바뀔 때만 부른다 */
+  function resetBar(){
+    var pos=((cur+1)/slides.length*100)+'%';
     bar.classList.remove('run');
-    bar.style.setProperty('--pos',((cur+1)/slides.length*100)+'%');
-    if(reduce.matches||paused){bar.style.width=((cur+1)/slides.length*100)+'%';return;}
+    bar.style.setProperty('--pos',pos);
+    if(reduce.matches){bar.style.width=pos;return;}
     bar.style.width='';
     void bar.offsetWidth;
     bar.classList.add('run');
   }
+  /* 지금 슬라이드 안, 또는 키보드로 들어온 탭 위에 포커스가 있으면 넘기지 않는다 */
+  function focusHeld(el){
+    if(!el||el.nodeType!==1){return false;}
+    if(cur>=0&&slides[cur].contains(el)){return true;}
+    if(tabList.contains(el)){try{return el.matches(':focus-visible');}catch(err){return true;}}
+    return false;
+  }
   function go(n){
-    cur=(n+slides.length)%slides.length;
+    var next=(n+slides.length)%slides.length;
+    var changed=next!==cur;
+    cur=next;
     slides.forEach(function(s,i){
       var on=i===cur;
       s.classList.toggle('is-active',on);
       s.setAttribute('aria-hidden',on?'false':'true');
+      s.inert=!on;
     });
-    tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===cur?'true':'false');});
+    tabs.forEach(function(t,i){
+      var on=i===cur;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+    });
     tabNow.textContent=slides[cur].dataset.title;
     count.textContent='0'+(cur+1)+' / 0'+slides.length;
-    restartBar();
+    hold.focus=focusHeld(document.activeElement);
+    if(changed){resetBar();}
+    syncBar();
   }
   bar.addEventListener('animationend',function(){go(cur+1);});
   document.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){go(cur+Number(b.dataset.step));});});
   tabs.forEach(function(t){t.addEventListener('click',function(){go(Number(t.dataset.go));});});
+  tabList.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey){return;}
+    var i=tabs.indexOf(e.target), n;
+    if(i<0){return;}
+    if(e.key==='ArrowRight'){n=i+1;}
+    else if(e.key==='ArrowLeft'){n=i-1;}
+    else if(e.key==='Home'){n=0;}
+    else if(e.key==='End'){n=tabs.length-1;}
+    else{return;}
+    e.preventDefault();
+    go(n);
+    tabs[cur].focus();
+  });
+  document.addEventListener('focusin',function(e){hold.focus=focusHeld(e.target);syncBar();});
+  document.addEventListener('focusout',function(e){hold.focus=focusHeld(e.relatedTarget);syncBar();});
+  document.addEventListener('visibilitychange',function(){hold.hidden=document.hidden;syncBar();});
   pauseBtn.addEventListener('click',function(){
-    paused=!paused;
-    pauseBtn.setAttribute('aria-pressed',String(paused));
-    pauseBtn.setAttribute('aria-label',paused?'자동 넘김 다시 시작':'자동 넘김 멈춤');
-    pauseIcon.setAttribute('d',paused?'M2 0l8 5-8 5z':'M1 0h3v10H1zM6 0h3v10H6z');
-    restartBar();
+    hold.user=!hold.user;
+    pauseBtn.setAttribute('aria-pressed',String(hold.user));
+    pauseBtn.setAttribute('aria-label',hold.user?'자동 넘김 다시 시작':'자동 넘김 멈춤');
+    pauseIcon.setAttribute('d',hold.user?'M2 0l8 5-8 5z':'M1 0h3v10H1zM6 0h3v10H6z');
+    syncBar();
   });
   if(reduce.matches){pauseBtn.hidden=true;}
-  if(reduce.addEventListener){reduce.addEventListener('change',function(){pauseBtn.hidden=reduce.matches;restartBar();});}
+  if(reduce.addEventListener){reduce.addEventListener('change',function(){pauseBtn.hidden=reduce.matches;resetBar();syncBar();});}
+  hold.hidden=document.hidden;
   go(0);
 
   /* 메뉴 패널 */
   var panel=document.getElementById('panel'), dim=document.getElementById('dim');
   var menuBtn=document.getElementById('menuBtn'), closeBtn=document.getElementById('closeBtn');
+  var behind=[].slice.call(document.querySelectorAll('body > header, body > main, body > footer'));
+  function isOpen(){return document.documentElement.classList.contains('menu-open');}
   function setMenu(open){
     document.documentElement.classList.toggle('menu-open',open);
     document.body.style.overflow=open?'hidden':'';
     panel.inert=!open;
+    behind.forEach(function(el){el.inert=open;});   /* 열린 동안 뒤 화면은 조작 불가, 닫으면 해제 */
     menuBtn.setAttribute('aria-expanded',String(open));
-    bar.classList.toggle('paused',open);
+    hold.menu=open;syncBar();
     (open?closeBtn:menuBtn).focus();
+  }
+  /* Tab / Shift+Tab 이 패널 안에서만 돌게 한다 */
+  function trapTab(e){
+    var f=[].slice.call(panel.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'));
+    if(!f.length){e.preventDefault();return;}
+    var first=f[0], last=f[f.length-1], a=document.activeElement, inside=panel.contains(a);
+    if(e.shiftKey){if(a===first||!inside){e.preventDefault();last.focus();}}
+    else if(a===last||!inside){e.preventDefault();first.focus();}
   }
   menuBtn.addEventListener('click',function(){setMenu(true);});
   closeBtn.addEventListener('click',function(){setMenu(false);});
   dim.addEventListener('click',function(){setMenu(false);});
   panel.addEventListener('click',function(e){if(e.target.closest('nav a')){setMenu(false);}});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('menu-open')){setMenu(false);}});
+  document.addEventListener('keydown',function(e){
+    if(!isOpen()){return;}
+    if(e.key==='Escape'){setMenu(false);}
+    else if(e.key==='Tab'){trapTab(e);}
+  });
 })();
 </script>
 </body>

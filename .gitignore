@@ -3,3 +3,6 @@
 *.md
 !README.md
 .impeccable/
+# 사이트 사진은 허용
+!assets/img/
+!assets/img/**
