@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/site.css?v=20261217f">
+<link rel="stylesheet" href="css/site.css?v=20261217g">
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -358,11 +358,11 @@
           <figure class="ceo-photo"><img src="assets/img/profile-ceo.jpg?v=1" alt="희인 대표 프로필 사진" width="800" height="920" loading="lazy" decoding="async" onerror="var b=this.closest('.ceo-body');this.parentNode.remove();if(b){b.classList.add('no-photo');}"></figure>
           <div class="ceo-text">
             <ol class="facts career">
-              <li><span class="when">2014</span><span>부산대학교 정보컴퓨터공학부 졸업</span></li>
-              <li><span class="when">2017–2021</span><span>경동나비엔 IT 부서 (품질관리 시스템 개발·운영)</span></li>
-              <li><span class="when">2019</span><span>주식회사 희인 설립</span></li>
-              <li><span class="when">2021.03–<wbr>2024.02</span><span>휴넷 AI 연구소 (선임) · AI 챗봇 플랫폼 개발</span></li>
               <li><span class="when">2024.02–<wbr>현재</span><span>휴넷 IT 인프라팀 (책임, 서비스인프라 Unit장)<small class="career-note">현재 DBA(데이터베이스 80개 이상 관리), 공통 플랫폼 개발: 문자·이메일·앱 알림 등을 한 곳에서 보내는 통합 알림 서비스, 소셜 계정·지문·얼굴(패스키·FIDO)·메일 링크 한 번 클릭(매직링크) 로그인</small></span></li>
+              <li><span class="when">2021.03–<wbr>2024.02</span><span>휴넷 AI 연구소 (선임) · AI 챗봇 플랫폼 개발</span></li>
+              <li><span class="when">2019</span><span>주식회사 희인 설립</span></li>
+              <li><span class="when">2017–2021</span><span>경동나비엔 IT 부서 (품질관리 시스템 개발·운영)</span></li>
+              <li><span class="when">2014</span><span>부산대학교 정보컴퓨터공학부 졸업</span></li>
             </ol>
             <h3 class="sub-title sub-gap">자격</h3>
             <ul class="certs">
@@ -378,142 +378,105 @@
     <div class="projects">
       <div class="projects-head">
         <h3 class="sub-title">휴넷 주요 프로젝트 <span class="sub-note">2021–현재</span></h3>
-        <p>2021년부터 휴넷 AI 연구소와 IT 인프라팀에서 맡은 주요 프로젝트입니다. AI 챗봇 플랫폼에서 시작해 인프라와 인증 서버로 넓혀 왔습니다. 연도순으로 정리했습니다.</p>
+        <p>2021년부터 휴넷 AI 연구소와 IT 인프라팀에서 맡은 주요 프로젝트입니다. AI 챗봇 플랫폼에서 시작해 인프라와 인증 서버로 넓혀 왔습니다. 최신 시기부터 묶어 핵심만 먼저 보이고, 자세한 내용은 펼쳐 볼 수 있습니다.</p>
       </div>
-      <ol class="proj-list">
-          <li class="proj">
-            <p class="when">2021–2022</p>
-            <div class="proj-body">
-              <h4>챗봇 제작 플랫폼</h4>
-              <p class="proj-result">많은 학습 작업을 여러 서버에 나눠 자동 처리</p>
-              <p>코딩 없이 챗봇을 만들고 학습시키는 플랫폼의 서버를 개발했습니다. 실시간 채팅과 AI 튜터 시제품도 만들었습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Python Django</li><li>Celery</li><li>Docker</li><li>WebSocket</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2021–2022</p>
-            <div class="proj-body">
-              <h4>자동 배포 체계</h4>
-              <p class="proj-result">배포 시간 20분 → 7분 30초</p>
-              <p>서비스 약 40개를 버튼 한 번에, 서비스를 멈추지 않고 배포하는 체계를 만들었습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Jenkins</li><li>SonarQube</li><li>Nexus</li><li>Docker Swarm</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2021–2023</p>
-            <div class="proj-body">
-              <h4>기업용 챗봇 구축</h4>
-              <p>기업 고객이 자기 회사 문서와 자주 묻는 질문(FAQ)을 넣어 상담 챗봇을 만들어 쓰도록 구축했습니다. 챗봇 제작 플랫폼에 ChatGPT와 문서 검색을 연결했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>ChatGPT API</li><li>LangChain</li><li>ElasticSearch</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2023</p>
-            <div class="proj-body">
-              <h4>사내 GPT 서비스·채팅 서버</h4>
-              <p>GPT-4 답변을 한 글자씩 바로 보여 주는 사내 AI 서버를 만들어 챗봇과 교육 과정에 쓰고 있습니다. 1:1·여러 명 실시간 채팅 서버 시제품도 개발했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>GPT-4 API (스트리밍)</li><li>Python</li><li>스케일아웃 구조</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2023–2025</p>
-            <div class="proj-body">
-              <h4>전사 자동 작업(배치) 통합</h4>
-              <p class="proj-result">DB 관리자 운영 시간 70% 절감 (월 53시간 → 15시간)<br>기업 고객 약 200곳과 인사·교육 데이터 자동 송수신(ETL)</p>
-              <p>흩어져 있던 예약 작업 약 150개를 한 곳에 모아 관리하고, 기업 고객과 데이터를 주고받는 자동 처리를 운영했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Airflow</li><li>Python</li><li>ETL</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2023</p>
-            <div class="proj-body">
-              <h4>사내 계정 관리 자동화</h4>
-              <p class="proj-result">계정 작업 시간 67% 절감</p>
-              <p>직원 계정 등록·변경을 자동화하고, 아이디 하나로 회사 시스템 전체에 로그인(SSO)하는 기반을 마련했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Active Directory</li><li>LDAP</li><li>Python</li></ul>
-            </div>
-          </li>
+      <ol class="phases">
+        <li class="phase">
+          <div class="phase-head">
+            <p class="phase-when">2025 – 현재</p>
+            <h4 class="phase-title">공통 플랫폼</h4>
+            <p class="phase-sum">로그인·알림처럼 여러 서비스가 함께 쓰는 기반</p>
+          </div>
+          <div class="phase-body">
+            <ul class="phase-key">
+              <li>아이디 하나로 여러 교육 사이트 로그인 + 소셜·지문·얼굴·메일 링크 로그인</li>
+              <li>앱 자동 로그인이 끊기던 문제 해결</li>
+              <li>문자·이메일·앱 알림 등을 한 곳에서 보내는 통합 알림 서비스 개발 중</li>
+            </ul>
+            <details class="phase-more" open>
+              <summary><span class="more">프로젝트 3개 자세히</span><span class="less">공통 플랫폼 프로젝트 접기</span></summary>
+              <ul class="pj-list">
+              <li><h5>통합 알림 서비스 (다채널 메시지) <span class="pj-when">2026–현재</span></h5><p>문자·이메일·앱 알림 등 여러 채널의 메시지를 한 곳에서 보내는 공통 플랫폼 서비스를 개발하고 있습니다.</p></li>
+              <li><h5>서비스 이벤트 중계 서버 <span class="pj-when">2026–현재</span></h5><p>로그인·학습 같은 활동을 실시간으로 다른 시스템에 전달하는 중계 서버를 개발하고 있습니다.</p></li>
+              <li><h5>통합 로그인·인증 서버 <span class="pj-when">2025–현재</span></h5><p class="pj-result">앱 자동 로그인이 끊기던 문제 해결</p><p>아이디 하나로 여러 교육 사이트에 로그인(SSO)하고, 소셜 계정 로그인, 지문·얼굴 로그인(패스키·FIDO), 2단계 인증, 메일 링크 한 번 클릭 로그인(매직링크)을 제공합니다. 외부 계정 연동 오류도 막았습니다.</p></li>
+              </ul>
+            </details>
+            <p class="phase-tech"><span>기술</span> WSO2 Identity Server · Kotlin · Spring · Spring Boot · Kubernetes</p>
+          </div>
+        </li>
+        <li class="phase">
+          <div class="phase-head">
+            <p class="phase-when">2024 – 2025</p>
+            <h4 class="phase-title">IT 인프라팀</h4>
+            <p class="phase-sum">데이터베이스·검색·업무 자동화 운영</p>
+          </div>
+          <div class="phase-body">
+            <ul class="phase-key">
+              <li>DBA로서 데이터베이스 80개 이상 성능 튜닝·유지관리</li>
+              <li>고객사 11곳과 실시간 연동 16종, 정기 배치 26개(48종) 운영</li>
+              <li>직원이 직접 돌리는 업무 자동화 로봇 구조로 라이선스 비용 절감</li>
+            </ul>
+            <details class="phase-more">
+              <summary><span class="more">프로젝트 4개 자세히</span><span class="less">IT 인프라팀 프로젝트 접기</span></summary>
+              <ul class="pj-list">
+              <li><h5>기업 고객 교육 시스템 연동·이관 <span class="pj-when">2025–현재</span></h5><p class="pj-result">고객사 11곳과 실시간 연동 16종, 정기 배치 26개(48종) 운영</p><p>대기업 그룹 계열사 여러 곳의 교육 이력·학점·어학 점수를 새 학습 플랫폼으로 옮기고, 인사 시스템과 매일 자동으로 연동합니다. 고객사의 입사·퇴사·부서 변경도 교육 사이트에 매일 자동 반영됩니다. 개발자가 아니어도 새 연동을 추가할 수 있는 구조로 설계했습니다.</p></li>
+              <li><h5>데이터베이스 운영·모니터링 <span class="pj-when">2024–현재</span></h5><p class="pj-result">DB 80개+ 성능 튜닝·유지관리</p><p>DB 관리자(DBA)로서 데이터베이스 80개 이상의 성능 튜닝과 유지관리를 맡고 있습니다. 한 화면에서 감시하고, 백업·복원을 자동화하고, 장애가 나면 대응합니다.</p></li>
+              <li><h5>교육 콘텐츠 검색 엔진 <span class="pj-when">2024</span></h5><p>교육 과정과 콘텐츠를 바로 찾아 주는 실시간 검색 서비스를 만들었습니다.</p></li>
+              <li><h5>업무 자동화 로봇(RPA) 실행 구조 <span class="pj-when">2024</span></h5><p class="pj-result">로봇 라이선스 비용 절감</p><p>담당자가 없어도 직원이 직접 업무 자동화 로봇을 돌릴 수 있게 했습니다.</p></li>
+              </ul>
+            </details>
+            <p class="phase-tech"><span>기술</span> MySQL · MariaDB · Aurora · MS-SQL · PostgreSQL · PMM · AWS · ElasticSearch · FastAPI · Python · Celery · Redis · UiPath · Kafka · Airflow · REST API · SQL</p>
+          </div>
+        </li>
+        <li class="phase">
+          <div class="phase-head">
+            <p class="phase-when">2023</p>
+            <h4 class="phase-title">AI 연구소 → 인프라 전환기</h4>
+            <p class="phase-sum">사내 AI 서비스와 업무 자동화</p>
+          </div>
+          <div class="phase-body">
+            <ul class="phase-key">
+              <li>DB 관리자 운영 시간 70% 절감 (월 53시간 → 15시간)</li>
+              <li>직원 계정 작업 시간 67% 절감</li>
+              <li>GPT-4 사내 AI 서버를 챗봇·교육 과정에 활용</li>
+            </ul>
+            <details class="phase-more">
+              <summary><span class="more">프로젝트 3개 자세히</span><span class="less">AI 연구소 → 인프라 전환기 프로젝트 접기</span></summary>
+              <ul class="pj-list">
+              <li><h5>전사 자동 작업(배치) 통합 <span class="pj-when">2023–2025</span></h5><p class="pj-result">DB 관리자 운영 시간 70% 절감 (월 53시간 → 15시간)<br>기업 고객 약 200곳과 인사·교육 데이터 자동 송수신(ETL)</p><p>흩어져 있던 예약 작업 약 150개를 한 곳에 모아 관리하고, 기업 고객과 데이터를 주고받는 자동 처리를 운영했습니다.</p></li>
+              <li><h5>사내 GPT 서비스·채팅 서버 <span class="pj-when">2023</span></h5><p>GPT-4 답변을 한 글자씩 바로 보여 주는 사내 AI 서버를 만들어 챗봇과 교육 과정에 쓰고 있습니다. 1:1·여러 명 실시간 채팅 서버 시제품도 개발했습니다.</p></li>
+              <li><h5>사내 계정 관리 자동화 <span class="pj-when">2023</span></h5><p class="pj-result">계정 작업 시간 67% 절감</p><p>직원 계정 등록·변경을 자동화하고, 아이디 하나로 회사 시스템 전체에 로그인(SSO)하는 기반을 마련했습니다.</p></li>
+              </ul>
+            </details>
+            <p class="phase-tech"><span>기술</span> GPT-4 API(스트리밍) · 스케일아웃 구조 · Python · Airflow · ETL · Active Directory · LDAP</p>
+          </div>
+        </li>
+        <li class="phase">
+          <div class="phase-head">
+            <p class="phase-when">2021 – 2022</p>
+            <h4 class="phase-title">AI 연구소</h4>
+            <p class="phase-sum">AI 챗봇 플랫폼과 개발 기반을 만들던 시기</p>
+          </div>
+          <div class="phase-body">
+            <ul class="phase-key">
+              <li>서비스 약 40개 자동 배포, 배포 시간 20분 → 7분 30초</li>
+              <li>코딩 없이 챗봇을 만드는 제작 플랫폼의 서버 개발</li>
+              <li>기업 고객이 자기 회사 문서·FAQ로 쓰는 상담 챗봇 구축</li>
+            </ul>
+            <details class="phase-more">
+              <summary><span class="more">프로젝트 5개 자세히</span><span class="less">AI 연구소 프로젝트 접기</span></summary>
+              <ul class="pj-list">
+              <li><h5>기업용 챗봇 구축 <span class="pj-when">2021–2023</span></h5><p>기업 고객이 자기 회사 문서와 자주 묻는 질문(FAQ)을 넣어 상담 챗봇을 만들어 쓰도록 구축했습니다. 챗봇 제작 플랫폼에 ChatGPT와 문서 검색을 연결했습니다.</p></li>
+              <li><h5>챗봇 제작 플랫폼 <span class="pj-when">2021–2022</span></h5><p class="pj-result">많은 학습 작업을 여러 서버에 나눠 자동 처리</p><p>코딩 없이 챗봇을 만들고 학습시키는 플랫폼의 서버를 개발했습니다. 실시간 채팅과 AI 튜터 시제품도 만들었습니다.</p></li>
+              <li><h5>자동 배포 체계 <span class="pj-when">2021–2022</span></h5><p class="pj-result">배포 시간 20분 → 7분 30초</p><p>서비스 약 40개를 버튼 한 번에, 서비스를 멈추지 않고 배포하는 체계를 만들었습니다.</p></li>
+              <li><h5>게이미피케이션 회의 게임 <span class="pj-when">연구 개발</span></h5><p>캐릭터로 가상 사무실을 돌아다니다 다른 사람을 만나면 그 자리에서 회의를 하는 웹 게임을 연구 개발했습니다.</p></li>
+              <li><h5>실시간 화상 회의 서버 <span class="pj-when">연구 개발</span></h5><p>여러 명이 프로그램 설치 없이 브라우저에서 바로 화상으로 만나고 녹화할 수 있는 다자간 화상 회의 서버를 연구 개발했습니다.</p></li>
+              </ul>
+            </details>
+            <p class="phase-tech"><span>기술</span> Python Django · Celery · Docker · WebSocket · Kafka · Jenkins · SonarQube · Nexus · Docker Swarm · ChatGPT API · LangChain · ElasticSearch · Phaser 3 · JavaScript · WebRTC</p>
+          </div>
+        </li>
       </ol>
-      <details class="proj-more">
-        <summary><span class="more">프로젝트 9개 더 보기</span><span class="less">프로젝트 접기</span></summary>
-        <ol class="proj-list" start="7">
-          <li class="proj">
-            <p class="when">2024–현재</p>
-            <div class="proj-body">
-              <h4>데이터베이스 운영·모니터링</h4>
-              <p class="proj-result">DB 80개+ 성능 튜닝·유지관리</p>
-              <p>DB 관리자(DBA)로서 데이터베이스 80개 이상의 성능 튜닝과 유지관리를 맡고 있습니다. 한 화면에서 감시하고, 백업·복원을 자동화하고, 장애가 나면 대응합니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>MySQL</li><li>MariaDB</li><li>Aurora</li><li>MS-SQL</li><li>PostgreSQL</li><li>PMM</li><li>AWS</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2024</p>
-            <div class="proj-body">
-              <h4>교육 콘텐츠 검색 엔진</h4>
-              <p>교육 과정과 콘텐츠를 바로 찾아 주는 실시간 검색 서비스를 만들었습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>ElasticSearch</li><li>FastAPI</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2024</p>
-            <div class="proj-body">
-              <h4>업무 자동화 로봇(RPA) 실행 구조</h4>
-              <p class="proj-result">로봇 라이선스 비용 절감</p>
-              <p>담당자가 없어도 직원이 직접 업무 자동화 로봇을 돌릴 수 있게 했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Python Celery</li><li>Redis</li><li>UiPath</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2025–현재</p>
-            <div class="proj-body">
-              <h4>기업 고객 교육 시스템 연동·이관</h4>
-              <p class="proj-result">고객사 11곳과 실시간 연동 16종, 정기 배치 26개(48종) 운영</p>
-              <p>대기업 그룹 계열사 여러 곳의 교육 이력·학점·어학 점수를 새 학습 플랫폼으로 옮기고, 인사 시스템과 매일 자동으로 연동합니다. 고객사의 입사·퇴사·부서 변경도 교육 사이트에 매일 자동 반영됩니다. 개발자가 아니어도 새 연동을 추가할 수 있는 구조로 설계했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Kafka</li><li>Python</li><li>Airflow</li><li>REST API</li><li>SQL</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2025–현재</p>
-            <div class="proj-body">
-              <h4>통합 로그인·인증 서버</h4>
-              <p class="proj-result">앱 자동 로그인이 끊기던 문제 해결</p>
-              <p>아이디 하나로 여러 교육 사이트에 로그인(SSO)하고, 소셜 계정 로그인, 지문·얼굴 로그인(패스키·FIDO), 2단계 인증, 메일 링크 한 번 클릭 로그인(매직링크)을 제공합니다. 외부 계정 연동 오류도 막았습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>WSO2 Identity Server</li><li>Kotlin</li><li>Spring</li><li>Kubernetes</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2026–현재</p>
-            <div class="proj-body">
-              <h4>서비스 이벤트 중계 서버</h4>
-              <p>로그인·학습 같은 활동을 실시간으로 다른 시스템에 전달하는 중계 서버를 개발하고 있습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Kotlin</li><li>Spring Boot</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">2026–현재</p>
-            <div class="proj-body">
-              <h4>통합 알림 서비스 (다채널 메시지)</h4>
-              <p>문자·이메일·앱 알림 등 여러 채널의 메시지를 한 곳에서 보내는 공통 플랫폼 서비스를 개발하고 있습니다.</p>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">연구 개발</p>
-            <div class="proj-body">
-              <h4>게이미피케이션 회의 게임</h4>
-              <p>캐릭터로 가상 사무실을 돌아다니다 다른 사람을 만나면 그 자리에서 회의를 하는 웹 게임을 연구 개발했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>Phaser 3</li><li>JavaScript</li></ul>
-            </div>
-          </li>
-          <li class="proj">
-            <p class="when">연구 개발</p>
-            <div class="proj-body">
-              <h4>실시간 화상 회의 서버</h4>
-              <p>여러 명이 프로그램 설치 없이 브라우저에서 바로 화상으로 만나고 녹화할 수 있는 다자간 화상 회의 서버를 연구 개발했습니다.</p>
-              <ul class="tags" aria-label="사용 기술"><li>WebRTC</li></ul>
-            </div>
-          </li>
-        </ol>
-      </details>
     </div>
   </div>
 </section>
@@ -879,6 +842,6 @@
   </div>
 </aside>
 
-<script src="js/site.js?v=20261217f"></script>
+<script src="js/site.js?v=20261217g"></script>
 </body>
 </html>

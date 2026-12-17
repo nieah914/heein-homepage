@@ -149,22 +149,32 @@ main:focus{outline:0}
 .sub-note{font-family:var(--sans);font-size:14px;color:#666;margin-left:8px;letter-spacing:.02em}
 .projects{margin-top:88px}
 .projects-head p{margin:20px 0 8px;max-width:46em;font-size:16px;line-height:1.8;text-wrap:pretty}
-.proj-list{list-style:none;margin:0;padding:0}
-.proj{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:28px 0;border-bottom:1px solid #dcdfda}
-.proj .when{margin:2px 0 0;font-family:var(--serif);font-size:16px;color:var(--title);letter-spacing:.02em}
-.proj-body{max-width:780px}
-.proj h4{margin:0;font-size:18px;font-weight:600;line-height:1.5;color:var(--title)}
-.proj-result{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--heein)}
-.proj-body > p:not(.proj-result){margin:8px 0 0;font-size:15px;line-height:1.75;text-wrap:pretty}
-.tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tags li{font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #dcdfda;color:#555}
-.proj-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:12px 24px;border:1px solid var(--title);border-radius:999px;font-size:15px;color:var(--title);transition:background .25s,color .25s}
-.proj-more summary::-webkit-details-marker{display:none}
-.proj-more summary::after{content:"";width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-.proj-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.proj-more summary:hover,.proj-more summary:focus-visible{background:var(--title);color:#fff}
-.proj-more .less,.proj-more[open] .more{display:none}
-.proj-more[open] .less{display:inline}
+
+/* ---------- 휴넷 시기별 묶음 ---------- */
+.phases{list-style:none;margin:8px 0 0;padding:0}
+.phase{display:grid;grid-template-columns:240px 1fr;gap:16px 48px;padding:36px 0;border-bottom:1px solid #dcdfda}
+.phase-when{margin:0;font-family:var(--serif);font-size:16px;color:var(--heein);letter-spacing:.02em}
+.phase-title{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.4;color:var(--title)}
+.phase-sum{margin:8px 0 0;font-size:14px;line-height:1.6;color:#666}
+.phase-body{max-width:780px}
+.phase-key{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.phase-key li{position:relative;padding-left:20px;font-size:16px;font-weight:600;line-height:1.6;color:var(--title)}
+.phase-key li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--heein)}
+.phase-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 16px;border:1px solid #c9cec8;border-radius:999px;font-size:14px;color:var(--title);transition:background .25s,color .25s,border-color .25s}
+.phase-more summary::-webkit-details-marker{display:none}
+.phase-more summary::after{content:"";width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.phase-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.phase-more summary:hover,.phase-more summary:focus-visible{background:var(--title);border-color:var(--title);color:#fff}
+.phase-more .less,.phase-more[open] .more{display:none}
+.phase-more[open] .less{display:inline}
+.pj-list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #dcdfda}
+.pj-list li{padding:16px 0;border-bottom:1px solid #e4e7e2}
+.pj-list h5{margin:0;font-size:15px;font-weight:600;color:var(--title)}
+.pj-when{margin-left:6px;font-weight:400;font-size:13px;color:#666}
+.pj-result{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--heein)}
+.pj-list p:not(.pj-result){margin:4px 0 0;font-size:14px;line-height:1.7;text-wrap:pretty}
+.phase-tech{margin:18px 0 0;font-size:13px;line-height:1.7;color:#666}
+.phase-tech span{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #dcdfda;color:#555}
 
 /* ---------- 사업 분야 ---------- */
 .biz{display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start}
@@ -242,6 +252,7 @@ main:focus{outline:0}
   .biz{grid-template-columns:1fr;gap:44px}
   .biz-head .sec-lede{max-width:36em}
   .ceo-body{grid-template-columns:minmax(0,260px) 1fr;gap:40px}
+  .phase{grid-template-columns:200px 1fr;gap:16px 32px}
   .ceo-text .facts > *,.overview .facts > *{grid-template-columns:104px 1fr}
   .overview .facts{column-gap:40px}
 }
@@ -282,12 +293,13 @@ main:focus{outline:0}
   .ceo-photo{max-width:360px}
   .facts > *{grid-template-columns:96px 1fr;padding:16px 0}
   .projects{margin-top:64px}
+  .projects-head p{font-size:15px}
+  .phase{grid-template-columns:1fr;gap:16px;padding:28px 0}
+  .phase-title{font-size:20px}
+  .phase-key li{font-size:15px}
   .certs{grid-template-columns:1fr}
   .certs li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 16px}
   .cert-year{flex:0 0 40px}
-  .proj{grid-template-columns:1fr;gap:6px;padding:22px 0}
-  .proj h4{font-size:17px}
-  .projects-head p{font-size:15px}
   .biz{grid-template-columns:1fr;gap:36px}
   .biz-head .sec-lede{max-width:none}
   .biz-list li{grid-template-columns:1fr;padding:24px 0}
